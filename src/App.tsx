@@ -1,5 +1,6 @@
 import { Counter } from "./components/Counter";
 import { Greeting } from "./components/Greeting";
+import { NumberGuess } from "./components/NumberGuess";
 
 function App() {
   const lesson = 6;
@@ -13,6 +14,7 @@ function App() {
         <Greeting key={name} name={name} />
       ))}
       <Counter />
+      <NumberGuess />
     </main>
   );
 }
