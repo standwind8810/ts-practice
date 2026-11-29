@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { judge, validateGuess } from "../lib/numberGuess";
+import { createAnswer, judge, validateGuess } from "../lib/numberGuess";
 
 export function NumberGuess() {
   const [text, setText] = useState("");
   const [result, setResult] = useState("");
-  const answer = 42;
+  const [answer] = useState(() => createAnswer());
+  const [tries, setTries] = useState(0);
 
   function handleReset() {
     setText("");
