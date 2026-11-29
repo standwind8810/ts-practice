@@ -18,6 +18,7 @@ export function NumberGuess() {
       return;
     }
     setResult(judge(validated.value, answer));
+    setTries((t) => t + 1);
   }
 
   return (
@@ -32,6 +33,7 @@ export function NumberGuess() {
       </button>
       {result !== "" && <p>結果：{result}</p>}
       {result === "correct" && <p>正解です！</p>}
+      <p>回数：{tries}</p>
     </div>
   );
 }
