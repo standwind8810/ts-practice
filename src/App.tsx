@@ -1,6 +1,7 @@
 import { Counter } from "./components/Counter";
 import { Greeting } from "./components/Greeting";
 import { NumberGuess } from "./components/NumberGuess";
+import { Panel } from "./components/Panel";
 
 function App() {
   const lesson = 6;
@@ -13,8 +14,12 @@ function App() {
       {names.map((name) => (
         <Greeting key={name} name={name} />
       ))}
-      <Counter />
-      <NumberGuess />
+      <Panel title="カウンター">
+        <Counter />
+      </Panel>
+      <Panel title="数当て">
+        <NumberGuess />
+      </Panel>
     </main>
   );
 }
