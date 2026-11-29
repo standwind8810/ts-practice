@@ -22,14 +22,15 @@ export function NumberGuess() {
   return (
     <div>
       <input value={text} onChange={(e) => setText(e.target.value)} />
-      <p>入力中：{text}</p>
+      {text !== "" && <p>入力中：{text}</p>}
       <button type="button" onClick={handleReset}>
         消す
       </button>
       <button type="button" onClick={handleGuess}>
         答える
       </button>
-      <p>結果：{result}</p>
+      {result !== "" && <p>結果：{result}</p>}
+      {result === "correct" && <p>正解です！</p>}
     </div>
   );
 }
