@@ -1,8 +1,10 @@
 import { Counter } from "./components/Counter";
 import { Greeting } from "./components/Greeting";
+import { NumberGuess } from "./components/NumberGuess";
+import { Panel } from "./components/Panel";
 
 function App() {
-  const lesson = 6;
+  const lesson = 7;
   const names = ["長谷川", "任天堂", "京大", "Switch"];
 
   return (
@@ -12,7 +14,12 @@ function App() {
       {names.map((name) => (
         <Greeting key={name} name={name} />
       ))}
-      <Counter />
+      <Panel title="カウンター">
+        <Counter />
+      </Panel>
+      <Panel title="数当て">
+        <NumberGuess />
+      </Panel>
     </main>
   );
 }
