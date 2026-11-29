@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createAnswer, judge, validateGuess } from "../lib/numberGuess";
+import { Panel } from "./Panel";
 
 export function NumberGuess() {
   const [text, setText] = useState("");
@@ -34,11 +35,13 @@ export function NumberGuess() {
       {result !== "" && <p>結果：{result}</p>}
       {result === "correct" && <p>正解です！</p>}
       <p>回数：{history.length}</p>
-      <ul>
-        {history.map((guess, i) => (
-          <li key={i}>{guess}</li>
-        ))}
-      </ul>
+      <Panel title="履歴">
+        <ul>
+          {history.map((guess, i) => (
+            <li key={i}>{guess}</li>
+          ))}
+        </ul>
+      </Panel>
     </div>
   );
 }
