@@ -6,6 +6,7 @@ export function NumberGuess() {
   const [result, setResult] = useState("");
   const [answer] = useState(() => createAnswer());
   const [tries, setTries] = useState(0);
+  const [history, setHistory] = useState<number[]>([]);
 
   function handleReset() {
     setText("");
@@ -19,6 +20,7 @@ export function NumberGuess() {
     }
     setResult(judge(validated.value, answer));
     setTries((t) => t + 1);
+    setHistory((h) => [...h, validated.value]);
   }
 
   return (
@@ -34,6 +36,11 @@ export function NumberGuess() {
       {result !== "" && <p>結果：{result}</p>}
       {result === "correct" && <p>正解です！</p>}
       <p>回数：{tries}</p>
+      <ul>
+        {history.map((guess, i) => (
+          <li key={i}>{guess}</li>
+        ))}
+      </ul>
     </div>
   );
 }
