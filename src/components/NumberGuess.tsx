@@ -5,8 +5,9 @@ import { Panel } from "./Panel";
 export function NumberGuess() {
   const [text, setText] = useState("");
   const [result, setResult] = useState("");
-  const [answer] = useState(() => createAnswer());
+  const [answer, setAnswer] = useState(() => createAnswer());
   const [history, setHistory] = useState<number[]>([]);
+  const isCorrect = result === "correct";
 
   function handleReset() {
     setText("");
@@ -22,18 +23,34 @@ export function NumberGuess() {
     setHistory((h) => [...h, validated.value]);
   }
 
+  function handleRestart() {
+    setAnswer(createAnswer());
+    setHistory([]);
+    setResult("");
+    setText("");
+  }
+
   return (
     <div>
-      <input value={text} onChange={(e) => setText(e.target.value)} />
+      <input
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        disabled={isCorrect}
+      />
       {text !== "" && <p>入力中：{text}</p>}
-      <button type="button" onClick={handleReset}>
+      <button type="button" onClick={handleReset} disabled={text === ""}>
         消す
       </button>
-      <button type="button" onClick={handleGuess}>
+      <button type="button" onClick={handleGuess} disabled={isCorrect}>
         答える
       </button>
       {result !== "" && <p>結果：{result}</p>}
-      {result === "correct" && <p>正解です！</p>}
+      {isCorrect && <p>正解です！</p>}
+      {isCorrect && (
+        <button type="button" onClick={handleRestart}>
+          もう一度
+        </button>
+      )}
       <p>回数：{history.length}</p>
       <Panel title="履歴">
         <ul>
