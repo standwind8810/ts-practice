@@ -4,7 +4,7 @@ import { NumberGuess } from "./components/NumberGuess";
 import { Panel } from "./components/Panel";
 
 function App() {
-  const lesson = 7;
+  const lesson = 8;
   const names = ["長谷川", "任天堂", "京大", "Switch"];
 
   return (
