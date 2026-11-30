@@ -112,3 +112,4 @@ export function nameLength(name: string | null): number {
   }
   return name.length;
 }
+export const check: number = "a";
